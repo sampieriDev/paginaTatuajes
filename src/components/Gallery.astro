@@ -1,0 +1,317 @@
+---
+// Gallery.astro
+const images = [
+ 
+  { id: 'gal-2', src: '/images/gallery-2.png', alt: 'Tatuaje fine line - Art Tattoo Studio', label: 'Fine Line', size: 'normal' },
+  { id: 'gal-3', src: '/images/gallery-3.png', alt: 'Tatuaje realismo - Art Tattoo Studio', label: 'Realismo', size: 'normal' },
+  { id: 'gal-4', src: '/images/gallery-4.png', alt: 'Tatuaje estilo dark - Art Tattoo Studio', label: 'Dark Style', size: 'wide' },
+  { id: 'gal-5', src: '/images/gallery-5.png', alt: 'Proceso de tatuaje - Art Tattoo Studio', label: 'Cover Up', size: 'normal' },
+  
+];
+---
+
+<section id="galeria" class="gallery section-padding">
+  <div class="container-custom">
+    <!-- Header -->
+    <div class="gallery-header reveal">
+      <span class="section-tag">Nuestro trabajo</span>
+      <h2 class="section-title">Galería de arte</h2>
+      <div class="red-divider"></div>
+      <p class="section-subtitle">
+        Cada tatuaje es una obra única. Explora nuestra galería y encuentra la inspiración para tu próximo proyecto.
+      </p>
+    </div>
+
+    <!-- Masonry Grid -->
+    <div class="gallery-grid reveal">
+      {images.map((img) => (
+        <div 
+          class={`gallery-item gallery-item--${img.size}`}
+          id={img.id}
+          data-src={img.src}
+          data-alt={img.alt}
+          role="button"
+          tabindex="0"
+          aria-label={`Ver ${img.alt}`}
+        >
+          <img src={img.src} alt={img.alt} loading="lazy" class="gallery-img" />
+          <div class="gallery-overlay">
+            <span class="gallery-label">{img.label}</span>
+            <div class="gallery-zoom-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35M11 8v6M8 11h6"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="gallery-cta reveal">
+      <a href="#contacto" class="btn-outline" id="gallery-contact-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>
+        </svg>
+        Agenda tu consulta
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox Dialog -->
+<dialog class="lightbox" id="lightbox" aria-label="Visor de imagen">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Cerrar">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+        <path d="M18 6L6 18M6 6l12 12"/>
+      </svg>
+    </button>
+    <img src="" alt="" class="lightbox-img" id="lightbox-img" />
+    <p class="lightbox-caption" id="lightbox-caption"></p>
+  </div>
+</dialog>
+
+<style>
+  .gallery {
+    background: var(--bg-secondary);
+    position: relative;
+  }
+
+  .gallery::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border-accent), transparent);
+  }
+
+  .gallery-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+
+  .gallery-header .red-divider {
+    margin: 1rem auto;
+  }
+
+  .gallery-header .section-subtitle {
+    margin: 0 auto;
+  }
+
+  /* Grid */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 220px;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .gallery-item--tall {
+    grid-row: span 2;
+  }
+
+  .gallery-item--wide {
+    grid-column: span 2;
+  }
+
+  .gallery-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    display: block;
+  }
+
+  .gallery-item:hover .gallery-img {
+    transform: scale(1.08);
+  }
+
+  /* Overlay */
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(11,11,11,0.85) 0%, rgba(11,11,11,0.2) 60%, transparent 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  .gallery-item:hover .gallery-overlay {
+    opacity: 1;
+  }
+
+  .gallery-label {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(11,11,11,0.8);
+    padding: 0.3rem 0.75rem;
+    border-radius: 100px;
+    border: 1px solid var(--border-accent);
+  }
+
+  .gallery-zoom-icon {
+    background: rgba(230,57,70,0.85);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: scale(0.7);
+    transition: transform 0.3s ease;
+  }
+
+  .gallery-item:hover .gallery-zoom-icon {
+    transform: scale(1);
+  }
+
+  .gallery-cta {
+    text-align: center;
+    margin-top: 1rem;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    background: transparent;
+    border: none;
+    padding: 0;
+    max-width: 100vw;
+    max-height: 100vh;
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+  }
+
+  .lightbox[open] {
+    display: flex;
+  }
+
+  .lightbox::backdrop {
+    background: rgba(0,0,0,0.92);
+    backdrop-filter: blur(8px);
+  }
+
+  .lightbox-inner {
+    position: relative;
+    max-width: 90vw;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: -3rem;
+    right: 0;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .lightbox-close:hover {
+    background: var(--accent);
+  }
+
+  .lightbox-img {
+    max-width: 90vw;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .lightbox-caption {
+    font-size: 0.85rem;
+    color: #CFCFCF;
+    letter-spacing: 0.1em;
+  }
+
+  @media (min-width: 768px) {
+    .gallery-grid {
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 260px;
+      gap: 1rem;
+    }
+
+    .gallery-item--wide {
+      grid-column: span 2;
+    }
+  }
+</style>
+
+<script>
+  const galleryItems = document.querySelectorAll('.gallery-item');
+  const lightbox = document.getElementById('lightbox') as HTMLDialogElement | null;
+  const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+  const lightboxCaption = document.getElementById('lightbox-caption');
+  const lightboxClose = document.getElementById('lightbox-close');
+
+  function openLightbox(src: string, alt: string) {
+    if (!lightboxImg || !lightbox || !lightboxCaption) return;
+    lightboxImg.src = src;
+    lightboxImg.alt = alt;
+    lightboxCaption.textContent = alt;
+    lightbox.showModal();
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightbox?.close();
+    document.body.style.overflow = '';
+  }
+
+  galleryItems.forEach(item => {
+    const handler = () => {
+      const src = item.getAttribute('data-src') || '';
+      const alt = item.getAttribute('data-alt') || '';
+      openLightbox(src, alt);
+    };
+    item.addEventListener('click', handler);
+    item.addEventListener('keydown', (e: Event) => {
+      const ke = e as KeyboardEvent;
+      if (ke.key === 'Enter' || ke.key === ' ') { e.preventDefault(); handler(); }
+    });
+  });
+
+  lightboxClose?.addEventListener('click', closeLightbox);
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+</script>

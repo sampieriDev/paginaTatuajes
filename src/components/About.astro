@@ -1,0 +1,282 @@
+---
+// About.astro
+---
+
+<section id="nosotros" class="about section-padding">
+  <div class="container-custom">
+    <div class="about-grid">
+      <!-- Left: Image -->
+      <div class="about-image-wrap reveal-left">
+        <div class="about-img-frame">
+          <img 
+            src="/images/about-artist.png" 
+            alt="Artista tatuador de Art Tattoo Studio"
+            class="about-img"
+            loading="lazy"
+          />
+          <div class="about-img-overlay"></div>
+        </div>
+        <!-- Floating badge -->
+        <div class="about-badge">
+          <span class="about-badge-number">8+</span>
+          <span class="about-badge-text">Años de<br />experiencia</span>
+        </div>
+        <!-- Accent line -->
+        <div class="about-accent-line"></div>
+      </div>
+
+      <!-- Right: Text -->
+      <div class="about-text reveal-right">
+        <span class="section-tag">Sobre nosotros</span>
+        <h2 class="section-title about-title">Arte, precisión<br />y pasión</h2>
+        <div class="red-divider"></div>
+        <p class="section-subtitle about-desc">
+          En Tattoo Studio transformamos ideas en tatuajes únicos. Nuestro enfoque combina creatividad, técnica profesional y un ambiente cómodo para que cada cliente viva una experiencia auténtica.
+        </p>
+        <p class="about-desc-secondary">
+          Cada trazo tiene un propósito. Cada línea cuenta una historia. Trabajamos contigo desde el concepto hasta el resultado final, asegurándonos de que tu tatuaje sea exactamente lo que imaginaste.
+        </p>
+
+        <!-- Features Grid -->
+        <div class="about-features">
+          <div class="about-feature" id="feature-experience">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E63946" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 6v6l4 2"/>
+              </svg>
+            </div>
+            <div class="feature-info">
+              <strong>+8 Años de experiencia</strong>
+              <span>Trayectoria sólida en el arte del tatuaje</span>
+            </div>
+          </div>
+
+          <div class="about-feature" id="feature-hygiene">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E63946" stroke-width="2" stroke-linecap="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <div class="feature-info">
+              <strong>Higiene profesional</strong>
+              <span>Materiales esterilizados y uso único</span>
+            </div>
+          </div>
+
+          <div class="about-feature" id="feature-certified">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E63946" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="8" r="6"/>
+                <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>
+              </svg>
+            </div>
+            <div class="feature-info">
+              <strong>Equipo certificado</strong>
+              <span>Formación continua y actualizada</span>
+            </div>
+          </div>
+
+          <div class="about-feature" id="feature-custom">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E63946" stroke-width="2" stroke-linecap="round">
+                <path d="M12 20h9"/>
+                <path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
+              </svg>
+            </div>
+            <div class="feature-info">
+              <strong>Diseños personalizados</strong>
+              <span>Tu idea hecha realidad desde cero</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    background: var(--bg-secondary);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border-accent), transparent);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+    align-items: center;
+  }
+
+  /* Image */
+  .about-image-wrap {
+    position: relative;
+    max-width: 500px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .about-img-frame {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .about-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  .about-img-frame:hover .about-img {
+    transform: scale(1.04);
+  }
+
+  .about-img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(11,11,11,0.5) 0%, transparent 60%);
+  }
+
+  .about-badge {
+    position: absolute;
+    bottom: -1.5rem;
+    right: -1rem;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(230,57,70,0.4);
+  }
+
+  .about-badge-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    line-height: 1;
+  }
+
+  .about-badge-text {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.9;
+    line-height: 1.4;
+  }
+
+  .about-accent-line {
+    position: absolute;
+    top: 1.5rem;
+    left: -1rem;
+    width: 3px;
+    height: 60%;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    border-radius: 2px;
+  }
+
+  /* Text */
+  .about-title {
+    margin-bottom: 0.5rem;
+  }
+
+  .about-desc {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    line-height: 1.75;
+  }
+
+  .about-desc-secondary {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+
+  /* Features */
+  .about-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+
+  .about-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: var(--glass);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .about-feature:hover {
+    border-color: var(--border-accent);
+    background: rgba(230,57,70,0.05);
+  }
+
+  .feature-icon {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    background: rgba(230,57,70,0.1);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .feature-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .feature-info strong {
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .feature-info span {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  @media (min-width: 900px) {
+    .about-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .about-image-wrap {
+      margin: 0;
+    }
+  }
+
+  @media (max-width: 500px) {
+    .about-features {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
